@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>6. Sınıf Türkçe Bilgi Kartları</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: #2d3748;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-punctuation {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .category-grammar {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .category-poetry {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .category-reading {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .card-container {
+            perspective: 1000px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            height: 380px;
+            border-radius: 24px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-side {
+            position: absolute;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .front {
+            z-index: 2;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+            border: 3px solid #4fd1c5;
+        }
+
+        .card-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.75rem;
+            color: #a0aec0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .answer-label {
+            font-size: 0.8rem;
+            color: #38b2ac;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .answer-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2c7a7b;
+            line-height: 1.7;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .progress-bar {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .counter {
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .noselect {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                height: 340px;
+            }
+
+            .card-emoji {
+                font-size: 3rem;
+            }
+
+            .question-text {
+                font-size: 1rem;
+            }
+
+            .answer-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header-title">📚 6. Sınıf Türkçe Çalışma Kartları</div>
+
+        <div class="category-badge" id="category-badge">Noktalama</div>
+
+        <div class="card-container">
+            <div class="card noselect" id="flashcard" onclick="flipCard()">
+                <div class="card-side front">
+                    <div class="card-emoji" id="card-emoji">📝</div>
+                    <div class="question-text" id="question">Yükleniyor...</div>
+                    <div class="tap-hint">👆 Cevabı görmek için dokun</div>
+                </div>
+                <div class="card-side back">
+                    <div class="answer-label">✨ Cevap</div>
+                    <div class="answer-text" id="answer">...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevCard()">⬅️ Önceki</button>
+            <button onclick="nextCard()">Sonraki ➡️</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="counter" id="counter">1 / 14</div>
+    </div>
+
+    <script>
+        const categoryInfo = {
+            punctuation: { emoji: '📝', name: 'Noktalama', class: 'category-punctuation' },
+            grammar: { emoji: '🔤', name: 'Dil Bilgisi', class: 'category-grammar' },
+            poetry: { emoji: '🎭', name: 'Şiir', class: 'category-poetry' },
+            reading: { emoji: '📖', name: 'Okuma', class: 'category-reading' }
+        };
+
+        const cards = [
+            { type: 'punctuation', q: "Noktalama işaretleri hangi amaçlarla kullanılır?", a: "Duygu ve düşünceleri daha açık ifade etmek, okumayı ve anlamayı kolaylaştırmak için kullanılır." },
+            { type: 'punctuation', q: "Virgülün eş görevli kelimeleri ayırma işlevine bir örnek veriniz.", a: "Saklambaç, yerden yüksek, elim sende oyunlarını çok seven çocuklar..." },
+            { type: 'punctuation', q: "Sıralı cümleleri birbirinden ayırmak için ne kullanılır?", a: "Virgül (,)" },
+            { type: 'punctuation', q: "\"Peki, gideriz.\" cümlesinde virgülün görevi nedir?", a: "Kabul bildiren kelimeden sonra kullanılmıştır." },
+            { type: 'punctuation', q: "Tırnak içinde olmayan alıntı cümlelerinden sonra ne kullanılır?", a: "Virgül (,)" },
+            { type: 'reading', q: "Deyimler ve atasözleri nedir?", a: "Duygu ve durumu kalıplaşmış, özlü şekilde ifade eden dil unsurlarıdır." },
+            { type: 'reading', q: "Betimleme (Tasvir) nedir?", a: "Varlıkların özelliklerini duyularla algılandığı şekilde (resim çizer gibi) anlatmaktır." },
+            { type: 'grammar', q: "Bir kelimenin anlamlı en küçük parçasına ne ad verilir?", a: "Kök" },
+            { type: 'grammar', q: "Kelimenin anlamını değiştiren eklere ne denir?", a: "Yapım ekleri" },
+            { type: 'grammar', q: "\"Gözlük\" kelimesindeki -lük eki ne tür bir ektir?", a: "Yapım eki" },
+            { type: 'grammar', q: "Çekim eklerinin görevi nedir?", a: "Anlamı değiştirmeyip sadece görevini, sayısını veya kime ait olduğunu belirtir." },
+            { type: 'grammar', q: "\"Defteri\" kelimesindeki -i eki nedir?", a: "Çekim ekidir (belirtme durumu)." },
+            { type: 'poetry', q: "Şiirde dize sonlarındaki ses uyumuna ne denir?", a: "Ses uyumu / Kafiye" },
+            { type: 'poetry', q: "Şiirin tamamına yayılan temel duyguya ne ad verilir?", a: "Şiirde ana duygu" }
+        ];
+
+        let currentIndex = 0;
+        const cardElement = document.getElementById('flashcard');
+        const badgeElement = document.getElementById('category-badge');
+        const progressElement = document.getElementById('progress-fill');
+
+        function flipCard() {
+            cardElement.classList.toggle('is-flipped');
+        }
+
+        function updateCard() {
+            cardElement.classList.remove('is-flipped');
+
+            setTimeout(() => {
+                const currentCard = cards[currentIndex];
+                const info = categoryInfo[currentCard.type];
+
+                document.getElementById('question').innerText = currentCard.q;
+                document.getElementById('answer').innerText = currentCard.a;
+                document.getElementById('card-emoji').innerText = info.emoji;
+
+                // Update category badge
+                badgeElement.innerText = info.name;
+                badgeElement.className = 'category-badge ' + info.class;
+
+                // Update progress
+                const progress = ((currentIndex + 1) / cards.length) * 100;
+                progressElement.style.width = progress + '%';
+
+                document.getElementById('counter').innerText = (currentIndex + 1) + " / " + cards.length;
+            }, 150);
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            updateCard();
+        }
+
+        // Touch swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    nextCard();
+                } else {
+                    prevCard();
+                }
+            }
+        }
+
+        updateCard();
+    </script>
+
+</body>
+
+</html>
